@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Para Dory Dory! - Aventura Capibara Pixel Art</title>
+    
+    <!-- Tailwind CSS para estructura responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes Pixel Art de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de paleta cálida, pastel y retro */
+        :root {
+            --bg-cream: #FDF6E3;
+            --bg-meadow: #E8F3D6;
+            --capy-brown: #9C6644;
+            --capy-dark: #582F0E;
+            --capy-light: #DDA15E;
+            --forest-green: #588157;
+            --forest-dark: #344E41;
+            --soft-pink: #FFB5A7;
+            --deep-pink: #E56B6F;
+            --gold-ticket: #FFD166;
+            --gold-dark: #D4A373;
+            --pixel-border: #3D2B1F;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(#D8E2DC 2px, transparent 2px),
+                radial-gradient(#FFE5D9 2px, #FDF6E3 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'VT323', monospace;
+            color: var(--pixel-border);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-pixel-title {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.5;
+        }
+
+        .font-pixel-body {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Bordes estilo Pixel Art (Box-Shadow escalonado) */
+        .pixel-box {
+            background: #FFFDF7;
+            border: 4px solid var(--pixel-border);
+            box-shadow: 
+                -4px 0 0 0 #FFFDF7,
+                4px 0 0 0 #FFFDF7,
+                0 -4px 0 0 #FFFDF7,
+                0 4px 0 0 #FFFDF7,
+                -8px 0 0 0 var(--pixel-border),
+                8px 0 0 0 var(--pixel-border),
+                0 -8px 0 0 var(--pixel-border),
+                0 8px 0 0 var(--pixel-border),
+                0 12px 0 0 rgba(61, 43, 31, 0.2);
+            position: relative;
+        }
+
+        /* Botones estilo RPG retro */
+        .pixel-btn {
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--soft-pink);
+            color: var(--pixel-border);
+            border: 4px solid var(--pixel-border);
+            box-shadow: 
+                inset -4px -4px 0px 0px var(--deep-pink),
+                inset 4px 4px 0px 0px #FFE5EC,
+                0 6px 0 0 var(--pixel-border);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .pixel-btn:hover {
+            background-color: #FFC4B8;
+            transform: translateY(-2px);
+            box-shadow: 
+                inset -4px -4px 0px 0px var(--deep-pink),
+                inset 4px 4px 0px 0px #FFE5EC,
+                0 8px 0 0 var(--pixel-border);
+        }
+
+        .pixel-btn:active {
+            transform: translateY(4px);
+            box-shadow: 
+                inset -2px -2px 0px 0px var(--deep-pink),
+                inset 2px 2px 0px 0px #FFE5EC,
+                0 2px 0 0 var(--pixel-border);
+        }
+
+        .pixel-btn-green {
+            background-color: #A3B18A;
+            box-shadow: 
+                inset -4px -4px 0px 0px var(--forest-green),
+                inset 4px 4px 0px 0px #DAD7CD,
+                0 6px 0 0 var(--pixel-border);
+        }
+
+        .pixel-btn-green:hover {
+            background-color: #B5C49B;
+        }
+
+        .pixel-btn-gold {
+            background-color: #FFD166;
+            box-shadow: 
+                inset -4px -4px 0px 0px #F4A261,
+                inset 4px 4px 0px 0px #FFF3B0,
+                0 6px 0 0 var(--pixel-border);
+        }
+
+        /* Diseño especial del Ticket Dorado Pixel Art */
+        .golden-ticket {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE699 50%, #FFD166 100%);
+            border: 4px solid var(--pixel-border);
+            box-shadow: 
+                0 0 0 4px #FFD166,
+                0 0 0 8px var(--pixel-border),
+                0 14px 25px rgba(61, 43, 31, 0.35);
+            position: relative;
+        }
+
+        /* Muescas laterales tipo boleto de cine retro */
+        .ticket-notch-left, .ticket-notch-right {
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background-color: var(--bg-cream);
+            border: 4px solid var(--pixel-border);
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-notch-left {
+            left: -16px;
+            border-left-color: transparent;
+        }
+        .ticket-notch-right {
+            right: -16px;
+            border-right-color: transparent;
+        }
+
+        /* Animaciones Pixel Art */
+        @keyframes pixelBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pixelWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-4deg); }
+            75% { transform: rotate(4deg); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-85px) scale(1.3);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 209, 102, 0.6)); }
+            50% { filter: drop-shadow(0 0 14px rgba(255, 181, 167, 0.95)); }
+        }
+
+        .animate-pixel-bounce {
+            animation: pixelBounce 1.4s steps(2, end) infinite;
+        }
+
+        .animate-pixel-wiggle {
+            animation: pixelWiggle 0.8s steps(2, end) infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp 1.1s steps(8, end) forwards;
+        }
+
+        /* Barra de progreso pixelada */
+        .pixel-progress-container {
+            background: #EDE0D4;
+            border: 4px solid var(--pixel-border);
+            height: 32px;
+            padding: 2px;
+        }
+
+        .pixel-progress-fill {
+            background: repeating-linear-gradient(
+                90deg,
+                #E56B6F,
+                #E56B6F 12px,
+                #FFB5A7 12px,
+                #FFB5A7 24px
+            );
+            height: 100%;
+            transition: width 0.2s steps(4);
+        }
+
+        /* Modo limpio para captura de pantalla */
+        body.screenshot-mode .hide-on-capture {
+            display: none !important;
+        }
+        body.screenshot-mode {
+            background: #FDF6E3 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Renderizado nítido de SVGs pixel art */
+        svg.pixel-art {
+            shape-rendering: crispEdges;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-4 sm:p-6">
+
+    <!-- Canvas de lluvia festiva (corazones, mandarinas y capibaras) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Barra Superior: Indicador de Progreso y Botón de Sonido 8-Bit -->
+    <header class="w-full max-w-2xl flex items-center justify-between gap-2 mb-4 z-20 hide-on-capture">
+        <div class="flex items-center gap-2 bg-[#FFFDF7] border-4 border-[#3D2B1F] px-3 py-1.5 shadow-[0_4px_0_#3D2B1F]">
+            <span class="text-lg sm:text-xl font-bold text-[#588157]">★ NIVEL:</span>
+            <span id="stage-indicator" class="font-pixel-title text-xs sm:text-sm text-[#E56B6F]">INICIO</span>
+        </div>
+
+        <button id="sound-toggle" onclick="toggleSound()" class="bg-[#FFFDF7] border-4 border-[#3D2B1F] px-3 py-1.5 shadow-[0_4px_0_#3D2B1F] hover:bg-[#FFE5D9] active:translate-y-1 flex items-center gap-2 cursor-pointer" title="Activar o silenciar sonido retro">
+            <span id="sound-icon" class="text-lg">🔊</span>
+            <span id="sound-text" class="font-pixel-title text-[10px] sm:text-xs">8-BIT ON</span>
+        </button>
+    </header>
+
+    <!-- Contenedor Principal de Escenas -->
+    <main class="w-full max-w-2xl my-auto z-20">
+
+        <!-- ========================================================= -->
+        <!-- PANTALLA 0: INICIO (BIENVENIDA PARA DORY DORY)            -->
+        <!-- ========================================================= -->
+        <section id="screen-intro" class="pixel-box p-6 sm:p-10 text-center">
+            <!-- Banderín superior -->
+            <div class="inline-block bg-[#FFB5A7] border-4 border-[#3D2B1F] px-4 py-1 mb-4 shadow-[0_4px_0_#3D2B1F]">
+                <span class="font-pixel-title text-[10px] sm:text-xs text-[#3D2B1F]">♥ EDICIÓN ESPECIAL CAPIBARA ♥</span>
+            </div>
+
+            <h1 class="font-pixel-title text-xl sm:text-3xl text-[#582F0E] mb-3 tracking-wide">
+                ¡Para Dory Dory!
+            </h1>
+
+            <p class="text-2xl sm:text-3xl text-[#588157] mb-6 font-bold">
+                Una misión súper tierna hecha con mucho cariño para ti
+            </p>
+
+            <!-- Ilustración Pixel Art: Capibara con mandarina en la cabeza y corazones -->
+            <div class="relative inline-block my-4 p-4 bg-[#E8F3D6] border-4 border-[#3D2B1F] shadow-[inset_0_0_0_4px_#CCD5AE]">
+                <div class="animate-pixel-bounce" id="intro-capy-container">
+                    <!-- SVG Pixel Art Capibara con Mandarina -->
+                    <svg class="pixel-art w-44 h-44 sm:w-52 sm:h-52 mx-auto" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Corazones flotantes -->
+                        <path d="M2 5h1v1h1V5h1v2H4v1H3V7H2V5z" fill="#E56B6F"/>
+                        <path d="M19 4h1v1h1V4h1v2h-1v1h-1V6h-1V4z" fill="#E56B6F"/>
+                        <!-- Hoja de mandarina -->
+                        <rect x="11" y="1" width="3" height="1" fill="#588157"/>
+                        <rect x="10" y="2" width="2" height="1" fill="#344E41"/>
+                        <!-- Mandarina en la cabeza -->
+                        <rect x="10" y="3" width="4" height="3" fill="#F77F00"/>
+                        <rect x="9" y="4" width="6" height="1" fill="#FCBF49"/>
+                        <!-- Orejitas Capibara -->
+                        <rect x="6" y="6" width="2" height="2" fill="#582F0E"/>
+                        <rect x="15" y="6" width="2" height="2" fill="#582F0E"/>
+                        <!-- Cabeza y Cuerpo -->
+                        <rect x="6" y="7" width="12" height="6" fill="#9C6644"/>
+                        <rect x="5" y="8" width="14" height="5" fill="#9C6644"/>
+                        <rect x="5" y="13" width="14" height="6" fill="#B08968"/>
+                        <rect x="6" y="12" width="12" height="7" fill="#9C6644"/>
+                        <!-- Hocico claro -->
+                        <rect x="12" y="9" width="7" height="4" fill="#DDA15E"/>
+                        <rect x="13" y="8" width="5" height="5" fill="#DDA15E"/>
+                        <!-- Nariz y boquita -->
+                        <rect x="17" y="9" width="2" height="1" fill="#3D2B1F"/>
+                        <rect x="16" y="11" width="2" height="1" fill="#3D2B1F"/>
+                        <!-- Ojo relajado feliz -->
+                        <rect x="10" y="9" width="2" height="1" fill="#3D2B1F"/>
+                        <!-- Mejilla sonrojada -->
+                        <rect x="10" y="11" width="2" height="1" fill="#FFB5A7"/>
+                        <!-- Patitas -->
+                        <rect x="7" y="19" width="3" height="2" fill="#582F0E"/>
+                        <rect x="14" y="19" width="3" height="2" fill="#582F0E"/>
+                        <!-- Pastito pixelado -->
+                        <rect x="3" y="21" width="18" height="2" fill="#588157"/>
+                        <rect x="5" y="20" width="1" height="1" fill="#A3B18A"/>
+                        <rect x="17" y="20" width="1" height="1" fill="#A3B18A"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button onclick="goToStage(1)" class="pixel-btn text-xs sm:text-sm px-6 py-4 w-full sm:w-auto">
+                    ▶ COMENZAR AVENTURA
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PASO 1: ACARICIAR AL CAPIBARA (LO MUCHOTE QUE LA QUIERO)  -->
+        <!-- ========================================================= -->
+        <section id="screen-stage-1" class="pixel-box p-6 sm:p-8 text-center hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-pixel-title text-[10px] sm:text-xs bg-[#E8F3D6] border-2 border-[#3D2B1F] px-2 py-1">PASO 1 DE 3</span>
+                <span class="text-xl font-bold text-[#E56B6F]">♥ Cariño Capibara</span>
+            </div>
+
+            <h2 class="font-pixel-title text-sm sm:text-lg text-[#582F0E] mb-4">
+                ¡Acaricia al Capibara!
+            </h2>
+
+            <!-- Barra de progreso de cariño -->
+            <div class="mb-4">
+                <div class="flex justify-between text-lg sm:text-xl font-bold mb-1">
+                    <span>Medidor de Cariño:</span>
+                    <span id="love-percent" class="text-[#E56B6F]">0%</span>
+                </div>
+                <div class="pixel-progress-container">
+                    <div id="love-bar" class="pixel-progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Capibara Interactivo para tocar/acariciar -->
+            <div class="my-4">
+                <button id="pet-capy-btn" onclick="petCapybara(event)" class="group relative inline-block p-4 bg-[#FFF3B0] border-4 border-[#3D2B1F] shadow-[0_6px_0_#3D2B1F] active:translate-y-1 cursor-pointer transition-transform">
+                    <svg id="pet-capy-svg" class="pixel-art w-40 h-40 sm:w-48 sm:h-48 mx-auto transition-transform group-hover:scale-105" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Orejas -->
+                        <rect x="6" y="5" width="2" height="2" fill="#582F0E"/>
+                        <rect x="15" y="5" width="2" height="2" fill="#582F0E"/>
+                        <!-- Cuerpo -->
+                        <rect x="5" y="7" width="14" height="11" fill="#9C6644"/>
+                        <rect x="6" y="6" width="12" height="13" fill="#9C6644"/>
+                        <!-- Hocico -->
+                        <rect x="12" y="8" width="7" height="5" fill="#DDA15E"/>
+                        <rect x="17" y="9" width="2" height="1" fill="#3D2B1F"/>
+                        <rect x="16" y="11" width="2" height="1" fill="#3D2B1F"/>
+                        <!-- Ojo tierno -->
+                        <rect x="10" y="8" width="2" height="2" fill="#3D2B1F"/>
+                        <rect x="10" y="8" width="1" height="1" fill="#FFFFFF"/>
+                        <!-- Mejilla rosa -->
+                        <rect x="9" y="11" width="3" height="1" fill="#E56B6F"/>
+                        <!-- Patas -->
+                        <rect x="7" y="19" width="3" height="2" fill="#582F0E"/>
+                        <rect x="14" y="19" width="3" height="2" fill="#582F0E"/>
+                    </svg>
+                    <span id="tap-hint" class="block font-pixel-title text-[10px] text-[#582F0E] mt-2 animate-bounce">
+                        👆 ¡TOCA AL CAPIBARA! (0/5)
+                    </span>
+                </button>
+            </div>
+
+            <!-- Mensaje desbloqueable Paso 1 -->
+            <div id="stage-1-message" class="hidden mt-4 p-4 bg-[#FFE5EC] border-4 border-[#3D2B1F] text-left">
+                <p class="text-2xl sm:text-3xl leading-snug text-[#3D2B1F]">
+                    "<strong>Dory Dory</strong>, te quiero <strong>muchote muchote</strong>... más que todas las mandarinas del mundo y más de lo que un capibara puede imaginar. ¡Siempre logras sacarme una sonrisa!"
+                </p>
+                <div class="mt-4 text-center">
+                    <button onclick="goToStage(2)" class="pixel-btn pixel-btn-green text-xs sm:text-sm px-5 py-3">
+                        SIGUIENTE NIVEL ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PASO 2: RECOLECTAR MANDARINAS (ADORARTE CON EL COLATÓN)   -->
+        <!-- ========================================================= -->
+        <section id="screen-stage-2" class="pixel-box p-6 sm:p-8 text-center hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-pixel-title text-[10px] sm:text-xs bg-[#E8F3D6] border-2 border-[#3D2B1F] px-2 py-1">PASO 2 DE 3</span>
+                <span class="text-xl font-bold text-[#F77F00]">🍊 Mandarinas Mágicas</span>
+            </div>
+
+            <h2 class="font-pixel-title text-sm sm:text-lg text-[#582F0E] mb-2">
+                ¡Atrapa las 4 Mandarinas!
+            </h2>
+            <p class="text-xl sm:text-2xl text-[#588157] mb-4">
+                Toca cada mandarina para llenar tu colatón de alegría
+            </p>
+
+            <!-- Cuadrícula de mandarinas recolectables -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 max-w-md mx-auto">
+                <button onclick="collectMandarin(this, 0)" class="mandarin-btn p-4 bg-[#FFFDF7] border-4 border-[#3D2B1F] shadow-[0_4px_0_#3D2B1F] hover:bg-[#FFF3B0] cursor-pointer flex flex-col items-center justify-center">
+                    <svg class="pixel-art w-14 h-14 animate-pixel-wiggle" viewBox="0 0 16 16">
+                        <rect x="7" y="2" width="3" height="2" fill="#588157"/>
+                        <rect x="5" y="4" width="6" height="8" fill="#F77F00"/>
+                        <rect x="4" y="5" width="8" height="6" fill="#F77F00"/>
+                        <rect x="6" y="5" width="2" height="2" fill="#FCBF49"/>
+                    </svg>
+                    <span class="font-pixel-title text-[9px] mt-2 text-[#F77F00]">TOCAR</span>
+                </button>
+
+                <button onclick="collectMandarin(this, 1)" class="mandarin-btn p-4 bg-[#FFFDF7] border-4 border-[#3D2B1F] shadow-[0_4px_0_#3D2B1F] hover:bg-[#FFF3B0] cursor-pointer flex flex-col items-center justify-center">
+                    <svg class="pixel-art w-14 h-14 animate-pixel-wiggle" viewBox="0 0 16 16">
+                        <rect x="7" y="2" width="3" height="2" fill="#588157"/>
+                        <rect x="5" y="4" width="6" height="8" fill="#F77F00"/>
+                        <rect x="4" y="5" width="8" height="6" fill="#F77F00"/>
+                        <rect x="6" y="5" width="2" height="2" fill="#FCBF49"/>
+                    </svg>
+                    <span class="font-pixel-title text-[9px] mt-2 text-[#F77F00]">TOCAR</span>
+                </button>
+
+                <button onclick="collectMandarin(this, 2)" class="mandarin-btn p-4 bg-[#FFFDF7] border-4 border-[#3D2B1F] shadow-[0_4px_0_#3D2B1F] hover:bg-[#FFF3B0] cursor-pointer flex flex-col items-center justify-center">
+                    <svg class="pixel-art w-14 h-14 animate-pixel-wiggle" viewBox="0 0 16 16">
+                        <rect x="7" y="2" width="3" height="2" fill="#588157"/>
+                        <rect x="5" y="4" width="6" height="8" fill="#F77F00"/>
+                        <rect x="4" y="5" width="8" height="6" fill="#F77F00"/>
+                        <rect x="6" y="5" width="2" height="2" fill="#FCBF49"/>
+                    </svg>
+                    <span class="font-pixel-title text-[9px] mt-2 text-[#F77F00]">TOCAR</span>
+                </button>
+
+                <button onclick="collectMandarin(this, 3)" class="mandarin-btn p-4 bg-[#FFFDF7] border-4 border-[#3D2B1F] shadow-[0_4px_0_#3D2B1F] hover:bg-[#FFF3B0] cursor-pointer flex flex-col items-center justify-center">
+                    <svg class="pixel-art w-14 h-14 animate-pixel-wiggle" viewBox="0 0 16 16">
+                        <rect x="7" y="2" width="3" height="2" fill="#588157"/>
+                        <rect x="5" y="4" width="6" height="8" fill="#F77F00"/>
+                        <rect x="4" y="5" width="8" height="6" fill="#F77F00"/>
+                        <rect x="6" y="5" width="2" height="2" fill="#FCBF49"/>
+                    </svg>
+                    <span class="font-pixel-title text-[9px] mt-2 text-[#F77F00]">TOCAR</span>
+                </button>
+            </div>
+
+            <!-- Mensaje desbloqueable Paso 2 -->
+            <div id="stage-2-message" class="hidden mt-4 p-4 bg-[#E8F3D6] border-4 border-[#3D2B1F] text-left">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Mini Capibaras celebrando -->
+                    <span class="text-2xl">✨🐹🍊✨</span>
+                    <span class="font-pixel-title text-xs text-[#344E41]">¡CON TODO EL COLATÓN!</span>
+                </div>
+                <p class="text-2xl sm:text-3xl leading-snug text-[#3D2B1F]">
+                    "Te adoro con todo el <strong>colatón</strong>, por ser tan increíble, especial y única. No hay nadie en todo el universo pixelado tan genial como tú."
+                </p>
+                <div class="mt-4 text-center">
+                    <button onclick="goToStage(3)" class="pixel-btn text-xs sm:text-sm px-5 py-3">
+                        IR AL COFRE FINAL ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PASO 3: MENSAJE FINAL Y COFRE DEL TESORO                  -->
+        <!-- ========================================================= -->
+        <section id="screen-stage-3" class="pixel-box p-6 sm:p-8 text-center hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-pixel-title text-[10px] sm:text-xs bg-[#FFD166] border-2 border-[#3D2B1F] px-2 py-1">PASO 3 DE 3</span>
+                <span class="text-xl font-bold text-[#588157]">★ ¡Súper Epetaculal!</span>
+            </div>
+
+            <h2 class="font-pixel-title text-sm sm:text-lg text-[#582F0E] mb-4">
+                ¡Gracias por existir, Dory Dory!
+            </h2>
+
+            <div class="p-4 bg-[#FFF8E7] border-4 border-[#3D2B1F] mb-6 text-left">
+                <p class="text-2xl sm:text-3xl leading-snug text-[#3D2B1F]">
+                    "Gracias por existir y hacer cada día más bonito y <strong>epetaculal</strong>. El consejo supremo de los capibaras ha preparado una recompensa muy especial solo para ti..."
+                </p>
+            </div>
+
+            <!-- Cofre Pixel Art Interactivo -->
+            <div class="my-4">
+                <button onclick="openTreasureChest()" class="group inline-block p-4 bg-[#FFE5D9] border-4 border-[#3D2B1F] shadow-[0_6px_0_#3D2B1F] hover:bg-[#FFD7BA] active:translate-y-1 cursor-pointer">
+                    <svg class="pixel-art w-36 h-36 mx-auto animate-pixel-bounce" viewBox="0 0 20 20">
+                        <!-- Base del cofre -->
+                        <rect x="2" y="6" width="16" height="11" fill="#9C6644"/>
+                        <rect x="3" y="5" width="14" height="12" fill="#B08968"/>
+                        <!-- Bordes dorados -->
+                        <rect x="2" y="6" width="16" height="2" fill="#FFD166"/>
+                        <rect x="2" y="11" width="16" height="2" fill="#FFD166"/>
+                        <rect x="2" y="15" width="16" height="2" fill="#582F0E"/>
+                        <rect x="2" y="6" width="2" height="11" fill="#FFD166"/>
+                        <rect x="16" y="6" width="2" height="11" fill="#FFD166"/>
+                        <!-- Cerradura -->
+                        <rect x="8" y="9" width="4" height="5" fill="#FFD166"/>
+                        <rect x="9" y="10" width="2" height="3" fill="#3D2B1F"/>
+                        <!-- Destellos -->
+                        <rect x="4" y="2" width="1" height="1" fill="#E56B6F"/>
+                        <rect x="15" y="3" width="1" height="1" fill="#E56B6F"/>
+                    </svg>
+                    <span class="block font-pixel-title text-xs text-[#3D2B1F] mt-3 bg-[#FFD166] border-2 border-[#3D2B1F] px-3 py-2">
+                        🎁 ABRIR COFRE ESPECIAL
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PANTALLA FINAL: TICKET DORADO PARA CAPTURA DE PANTALLA    -->
+        <!-- ========================================================= -->
+        <section id="screen-ticket" class="hidden">
+            <!-- Aviso superior (se oculta en modo captura limpia) -->
+            <div class="text-center mb-4 hide-on-capture">
+                <span class="inline-block bg-[#588157] text-white font-pixel-title text-[10px] sm:text-xs px-4 py-2 border-4 border-[#3D2B1F] shadow-[0_4px_0_#3D2B1F]">
+                    🎉 ¡MISIÓN COMPLETADA AL 100%! 🎉
+                </span>
+            </div>
+
+            <!-- TICKET / VALE ESPECIAL ENMARCADO -->
+            <div id="golden-ticket-card" class="golden-ticket p-6 sm:p-8 mx-auto max-w-xl animate-glow">
+                <!-- Muescas de boleto -->
+                <div class="ticket-notch-left"></div>
+                <div class="ticket-notch-right"></div>
+
+                <!-- Borde interior punteado retro -->
+                <div class="border-4 border-dashed border-[#582F0E] p-4 sm:p-6 bg-[#FFFDF7]/90 text-center">
+                    
+                    <!-- Cabecera del Ticket -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#3D2B1F] pb-3 mb-4">
+                        <span class="font-pixel-title text-[10px] sm:text-xs bg-[#E56B6F] text-white px-2.5 py-1 border-2 border-[#3D2B1F]">
+                            VALE VIP
+                        </span>
+                        <span class="font-pixel-title text-[10px] sm:text-xs text-[#582F0E]">
+                            #DORY-CAPY-2026
+                        </span>
+                    </div>
+
+                    <!-- Ilustración Capibara Rey con Corona y Lentes en Pixel Art -->
+                    <div class="my-3 inline-block bg-[#E8F3D6] border-4 border-[#3D2B1F] p-3">
+                        <svg class="pixel-art w-36 h-36 sm:w-44 sm:h-44 mx-auto" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Corona Dorada -->
+                            <rect x="8" y="2" width="1" height="2" fill="#FFD166"/>
+                            <rect x="11" y="1" width="2" height="3" fill="#FFD166"/>
+                            <rect x="15" y="2" width="1" height="2" fill="#FFD166"/>
+                            <rect x="8" y="4" width="8" height="2" fill="#F4A261"/>
+                            <rect x="11" y="4" width="2" height="1" fill="#E56B6F"/>
+                            <!-- Orejitas -->
+                            <rect x="6" y="6" width="2" height="2" fill="#582F0E"/>
+                            <rect x="15" y="6" width="2" height="2" fill="#582F0E"/>
+                            <!-- Cabeza y Cuerpo -->
+                            <rect x="5" y="7" width="14" height="12" fill="#9C6644"/>
+                            <rect x="6" y="6" width="12" height="13" fill="#9C6644"/>
+                            <!-- Hocico -->
+                            <rect x="12" y="9" width="7" height="5" fill="#DDA15E"/>
+                            <rect x="17" y="10" width="2" height="1" fill="#3D2B1F"/>
+                            <rect x="16" y="12" width="2" height="1" fill="#3D2B1F"/>
+                            <!-- Lentes de sol pixelados ("Deal with it" tiernos) -->
+                            <rect x="8" y="8" width="10" height="1" fill="#1D1E2C"/>
+                            <rect x="9" y="9" width="4" height="2" fill="#1D1E2C"/>
+                            <rect x="14" y="9" width="4" height="2" fill="#1D1E2C"/>
+                            <rect x="10" y="9" width="1" height="1" fill="#FFFFFF"/>
+                            <rect x="15" y="9" width="1" height="1" fill="#FFFFFF"/>
+                            <!-- Mejilla -->
+                            <rect x="8" y="12" width="2" height="1" fill="#FFB5A7"/>
+                            <!-- Corazón en el pecho -->
+                            <path d="M8 15h1v1h1v-1h1v2h-1v1H9v-1H8v-2z" fill="#E56B6F"/>
+                            <!-- Patitas -->
+                            <rect x="7" y="19" width="3" height="2" fill="#582F0E"/>
+                            <rect x="14" y="19" width="3" height="2" fill="#582F0E"/>
+                        </svg>
+                    </div>
+
+                    <!-- Título del Premio -->
+                    <h2 class="font-pixel-title text-sm sm:text-base text-[#582F0E] my-3">
+                        ★ TICKET DORADO PARA DORY DORY ★
+                    </h2>
+
+                    <!-- Texto exacto solicitado -->
+                    <div class="bg-[#FFF3B0] border-4 border-[#3D2B1F] p-4 my-4 shadow-[inset_0_0_0_3px_#FFD166]">
+                        <p class="text-2xl sm:text-3xl font-bold leading-tight text-[#3D2B1F]">
+                            ¡Te has ganado algo especial! Tómale captura y guarda la imagen. Muéstrasela al creador para reclamar algo súper epetaculal ✨
+                        </p>
+                    </div>
+
+                    <!-- Pie del boleto -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-lg sm:text-xl font-bold text-[#588157] pt-2 border-t-4 border-[#3D2B1F]">
+                        <span>Válido por: 1 Sorpresa Épica</span>
+                        <span>♥ Con todo el colatón</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de acción debajo del ticket -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 hide-on-capture">
+                <button onclick="triggerCelebration()" class="pixel-btn pixel-btn-gold text-[10px] sm:text-xs px-4 py-3">
+                    🎊 ¡MÁS CONFETI!
+                </button>
+                <button onclick="toggleScreenshotMode()" class="pixel-btn pixel-btn-green text-[10px] sm:text-xs px-4 py-3">
+                    📸 MODO CAPTURA LIMPIA
+                </button>
+                <button onclick="resetAdventure()" class="pixel-btn text-[10px] sm:text-xs px-4 py-3">
+                    ↺ VOLVER A JUGAR
+                </button>
+            </div>
+
+            <!-- Botón flotante para salir del modo captura limpia -->
+            <div id="exit-screenshot-bar" class="hidden fixed bottom-4 left-0 right-0 text-center z-50">
+                <button onclick="toggleScreenshotMode()" class="bg-[#3D2B1F] text-[#FFFDF7] font-pixel-title text-[10px] px-4 py-2 border-2 border-[#FFD166] shadow-lg cursor-pointer">
+                    ✕ SALIR DE MODO CAPTURA
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="mt-6 text-center text-lg sm:text-xl text-[#582F0E]/80 z-20 hide-on-capture">
+        Hecho con ♥ y mandarinas pixeladas para <strong>Dory Dory</strong>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA INTERACTIVA, SONIDO 8-BIT Y ANIMACIONES CANVAS     -->
+    <!-- ========================================================= -->
+    <script>
+        // Estado global de la aplicación
+        let soundEnabled = true;
+        let audioCtx = null;
+        let petCount = 0;
+        const maxPets = 5;
+        let mandarinsCollected = [false, false, false, false];
+        let particles = [];
+        let animationFrameId = null;
+
+        // ==========================================
+        // SINTETIZADOR DE SONIDO RETRO 8-BIT
+        // ==========================================
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type = 'square', duration = 0.12, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                // Ignorar errores de audio en navegadores restringidos
+            }
+        }
+
+        function playClickSound() {
+            playTone(523.25, 'square', 0.08, 0); // C5
+            playTone(659.25, 'square', 0.1, 0.06); // E5
+        }
+
+        function playHeartSound() {
+            playTone(587.33, 'triangle', 0.1, 0);   // D5
+            playTone(880.00, 'triangle', 0.15, 0.07); // A5
+        }
+
+        function playCollectSound() {
+            playTone(659.25, 'square', 0.08, 0);    // E5
+            playTone(783.99, 'square', 0.08, 0.07); // G5
+            playTone(1046.50, 'square', 0.16, 0.14);// C6
+        }
+
+        function playFanfareSound() {
+            // Melodía de victoria estilo RPG retro
+            const notes = [
+                { f: 523.25, d: 0.12, t: 0.00 }, // C5
+                { f: 659.25, d: 0.12, t: 0.12 }, // E5
+                { f: 783.99, d: 0.12, t: 0.24 }, // G5
+                { f: 1046.50, d: 0.35, t: 0.36 }, // C6
+                { f: 783.99, d: 0.12, t: 0.72 }, // G5
+                { f: 1046.50, d: 0.50, t: 0.86 }  // C6
+            ];
+            notes.forEach(n => playTone(n.f, 'square', n.d, n.t));
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                text.textContent = '8-BIT ON';
+                playClickSound();
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'MUTE';
+            }
+        }
+
+        // ==========================================
+        // NAVEGACIÓN ENTRE PANTALLAS
+        // ==========================================
+        function goToStage(stageNum) {
+            playClickSound();
+            const screens = ['screen-intro', 'screen-stage-1', 'screen-stage-2', 'screen-stage-3', 'screen-ticket'];
+            screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const indicator = document.getElementById('stage-indicator');
+
+            if (stageNum === 0) {
+                document.getElementById('screen-intro').classList.remove('hidden');
+                indicator.textContent = 'INICIO';
+            } else if (stageNum === 1) {
+                document.getElementById('screen-stage-1').classList.remove('hidden');
+                indicator.textContent = '1 / 3';
+            } else if (stageNum === 2) {
+                document.getElementById('screen-stage-2').classList.remove('hidden');
+                indicator.textContent = '2 / 3';
+            } else if (stageNum === 3) {
+                document.getElementById('screen-stage-3').classList.remove('hidden');
+                indicator.textContent = '3 / 3';
+            } else if (stageNum === 4) {
+                document.getElementById('screen-ticket').classList.remove('hidden');
+                indicator.textContent = '¡PREMIO!';
+            }
+        }
+
+        // ==========================================
+        // INTERACCIÓN PASO 1: ACARICIAR AL CAPIBARA
+        // ==========================================
+        function spawnFloatingEmoji(x, y, symbol) {
+            const el = document.createElement('div');
+            el.className = 'floating-particle font-pixel-title text-xl text-[#E56B6F]';
+            el.textContent = symbol;
+            el.style.left = `${x - 12}px`;
+            el.style.top = `${y - 20}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1100);
+        }
+
+        function petCapybara(event) {
+            playHeartSound();
+            
+            // Obtener coordenadas del clic o toque
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clientX = event.clientX || (rect.left + rect.width / 2);
+            const clientY = event.clientY || (rect.top + rect.height / 2);
+            spawnFloatingEmoji(clientX, clientY, '♥');
+
+            // Efecto de rebote en el SVG del capibara
+            const svg = document.getElementById('pet-capy-svg');
+            svg.style.transform = 'scale(1.15) rotate(-4deg)';
+            setTimeout(() => {
+                svg.style.transform = 'scale(1) rotate(0deg)';
+            }, 140);
+
+            if (petCount < maxPets) {
+                petCount++;
+                const percent = Math.round((petCount / maxPets) * 100);
+                document.getElementById('love-bar').style.width = `${percent}%`;
+                document.getElementById('love-percent').textContent = `${percent}%`;
+                document.getElementById('tap-hint').textContent = `👆 ¡SIGUE ACARICIANDO! (${petCount}/${maxPets})`;
+
+                if (petCount === maxPets) {
+                    document.getElementById('tap-hint').textContent = '♥ ¡BARRA DE CARIÑO AL MÁXIMO! ♥';
+                    document.getElementById('stage-1-message').classList.remove('hidden');
+                    playCollectSound();
+                }
+            }
+        }
+
+        // ==========================================
+        // INTERACCIÓN PASO 2: RECOLECTAR MANDARINAS
+        // ==========================================
+        function collectMandarin(btnElement, index) {
+            if (mandarinsCollected[index]) return;
+            
+            mandarinsCollected[index] = true;
+            playCollectSound();
+
+            const rect = btnElement.getBoundingClientRect();
+            spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, '🍊✨');
+
+            // Cambiar apariencia del botón recolectado
+            btnElement.classList.remove('bg-[#FFFDF7]', 'hover:bg-[#FFF3B0]');
+            btnElement.classList.add('bg-[#E8F3D6]', 'opacity-85');
+            btnElement.innerHTML = `
+                <span class="text-3xl">♥</span>
+                <span class="font-pixel-title text-[9px] mt-2 text-[#588157]">¡LISTO!</span>
+            `;
+
+            // Verificar si se recolectaron todas
+            if (mandarinsCollected.every(Boolean)) {
+                setTimeout(() => {
+                    document.getElementById('stage-2-message').classList.remove('hidden');
+                    playFanfareSound();
+                }, 250);
+            }
+        }
+
+        // ==========================================
+        // INTERACCIÓN PASO 3: ABRIR COFRE Y TICKET
+        // ==========================================
+        function openTreasureChest() {
+            playFanfareSound();
+            goToStage(4);
+            triggerCelebration();
+        }
+
+        // ==========================================
+        // MODO CAPTURA LIMPIA Y REINICIO
+        // ==========================================
+        function toggleScreenshotMode() {
+            playClickSound();
+            document.body.classList.toggle('screenshot-mode');
+            const exitBar = document.getElementById('exit-screenshot-bar');
+            if (document.body.classList.contains('screenshot-mode')) {
+                exitBar.classList.remove('hidden');
+            } else {
+                exitBar.classList.add('hidden');
+            }
+        }
+
+        function resetAdventure() {
+            petCount = 0;
+            mandarinsCollected = [false, false, false, false];
+            
+            // Reset Paso 1
+            document.getElementById('love-bar').style.width = '0%';
+            document.getElementById('love-percent').textContent = '0%';
+            document.getElementById('tap-hint').textContent = '👆 ¡TOCA AL CAPIBARA! (0/5)';
+            document.getElementById('stage-1-message').classList.add('hidden');
+
+            // Reset Paso 2
+            document.getElementById('stage-2-message').classList.add('hidden');
+            const mandarinBtns = document.querySelectorAll('.mandarin-btn');
+            mandarinBtns.forEach(btn => {
+                btn.classList.remove('bg-[#E8F3D6]', 'opacity-85');
+                btn.classList.add('bg-[#FFFDF7]', 'hover:bg-[#FFF3B0]');
+                btn.innerHTML = `
+                    <svg class="pixel-art w-14 h-14 animate-pixel-wiggle" viewBox="0 0 16 16">
+                        <rect x="7" y="2" width="3" height="2" fill="#588157"/>
+                        <rect x="5" y="4" width="6" height="8" fill="#F77F00"/>
+                        <rect x="4" y="5" width="8" height="6" fill="#F77F00"/>
+                        <rect x="6" y="5" width="2" height="2" fill="#FCBF49"/>
+                    </svg>
+                    <span class="font-pixel-title text-[9px] mt-2 text-[#F77F00]">TOCAR</span>
+                `;
+            });
+
+            goToStage(0);
+        }
+
+        // ==========================================
+        // LLUVIA FESTIVA PIXEL ART EN CANVAS
+        // ==========================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawPixelHeart(x, y, size, color) {
+            ctx.fillStyle = color;
+            const p = size / 5;
+            // Patrón 5x4 de corazón pixelado
+            const map = [
+                [0,1,0,1,0],
+                [1,1,1,1,1],
+                [0,1,1,1,0],
+                [0,0,1,0,0]
+            ];
+            for (let r = 0; r < map.length; r++) {
+                for (let c = 0; c < map[r].length; c++) {
+                    if (map[r][c]) {
+                        ctx.fillRect(x + c * p, y + r * p, p, p);
+                    }
+                }
+            }
+        }
+
+        function drawPixelMandarin(x, y, size) {
+            const p = size / 5;
+            // Hoja verde
+            ctx.fillStyle = '#588157';
+            ctx.fillRect(x + 2 * p, y, p * 2, p);
+            // Fruta naranja
+            ctx.fillStyle = '#F77F00';
+            ctx.fillRect(x + p, y + p, p * 3, p * 3);
+            ctx.fillRect(x, y + 2 * p, p * 5, p);
+            // Brillo
+            ctx.fillStyle = '#FCBF49';
+            ctx.fillRect(x + p, y + 2 * p, p, p);
+        }
+
+        function drawPixelCapyMini(x, y, size) {
+            const p = size / 6;
+            // Oreja
+            ctx.fillStyle = '#582F0E';
+            ctx.fillRect(x + p, y, p, p);
+            // Cabeza
+            ctx.fillStyle = '#9C6644';
+            ctx.fillRect(x + p, y + p, p * 4, p * 3);
+            // Hocico
+            ctx.fillStyle = '#DDA15E';
+            ctx.fillRect(x + 3 * p, y + 2 * p, p * 2, p * 2);
+            // Ojo
+            ctx.fillStyle = '#3D2B1F';
+            ctx.fillRect(x + 2 * p, y + 2 * p, p, p);
+        }
+
+        function triggerCelebration() {
+            playCollectSound();
+            const types = ['heart', 'mandarin', 'capy', 'gold'];
+            const colors = ['#E56B6F', '#FFB5A7', '#FFD166', '#588157'];
+
+            for (let i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 250,
+                    size: 16 + Math.floor(Math.random() * 12),
+                    speedY: 2 + Math.random() * 3.5,
+                    speedX: (Math.random() - 0.5) * 2,
+                    type: types[Math.floor(Math.random() * types.length)],
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            if (!animationFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.y += pt.speedY;
+                pt.x += pt.speedX;
+
+                if (pt.type === 'heart') {
+                    drawPixelHeart(pt.x, pt.y, pt.size, pt.color);
+                } else if (pt.type === 'mandarin') {
+                    drawPixelMandarin(pt.x, pt.y, pt.size);
+                } else if (pt.type === 'capy') {
+                    drawPixelCapyMini(pt.x, pt.y, pt.size + 4);
+                } else {
+                    ctx.fillStyle = '#FFD166';
+                    ctx.fillRect(pt.x, pt.y, pt.size * 0.5, pt.size * 0.5);
+                }
+
+                if (pt.y > canvas.height + 30) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationFrameId = null;
+            }
+        }
+    </script>
+</body>
+</html>
